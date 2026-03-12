@@ -1,0 +1,115 @@
+---
+// src/pages/work/[slug].astro
+import '../../styles/global.css';
+import Header from '../../components/Header.astro';
+import CustomCursor from '../../components/CustomCursor.jsx';
+import Footer from '../../components/Footer.astro';
+import { projects } from '../../data/projects.js';
+import ContactModal from '../../components/ContactModal.jsx';
+
+// This tells Astro to generate a page for every project in our data file
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+// Get the specific project data for the current page
+const { project } = Astro.props;
+---
+
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{project.title} | Terrence Okeke</title>
+    <link rel="icon" type="image/png" href="/images/logo.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="font-sans antialiased selection:bg-white selection:text-black min-h-screen relative bg-black text-white">
+    
+    <div class="noise-overlay"></div>
+    <CustomCursor client:load />
+    <ContactModal client:load />
+    <Header />
+
+    <main class="pt-40 pb-32">
+      
+      {/* Project Header Container */}
+      <div class="max-w-7xl mx-auto px-6 mb-20">
+        
+        {/* Back Button */}
+        <a href="/work" class="inline-flex items-center gap-2 text-xs font-mono text-neutral-500 hover:text-white transition-colors mb-16 uppercase tracking-widest cursor-none">
+          ← Back to Archive
+        </a>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-end">
+          
+          {/* Title Area */}
+          <div class="md:col-span-8">
+            <h1 class="text-5xl md:text-[100px] font-black tracking-tighter uppercase leading-[0.85] mb-6">
+              {project.title}
+            </h1>
+            <p class="text-xl md:text-3xl text-neutral-400 font-bold tracking-tight">
+              {project.subtitle}
+            </p>
+          </div>
+
+          {/* Metadata Grid */}
+          <div class="md:col-span-4 grid grid-cols-2 gap-8 text-[10px] font-mono uppercase tracking-widest text-neutral-500 border-l border-white/10 pl-8 md:pl-12">
+            <div>
+              <span class="block mb-2 text-white/30">Role</span>
+              <span class="text-white">{project.role}</span>
+            </div>
+            <div>
+              <span class="block mb-2 text-white/30">Timeline</span>
+              <span class="text-white">{project.timeline}</span>
+            </div>
+            <div class="col-span-2">
+              <span class="block mb-2 text-white/30">Tech Stack</span>
+              <span class="text-white">{project.tags}</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      {/* Massive Hero Image */}
+      <div class="w-full aspect-video md:aspect-[21/9] bg-neutral-900 border-y border-white/10 mb-32 relative">
+        <img 
+          src={project.heroImage} 
+          alt={project.title} 
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      {/* Workflow & Content Area */}
+      <div class="max-w-4xl mx-auto px-6">
+        <h2 class="text-sm font-mono text-neutral-500 uppercase tracking-[0.3em] mb-12 border-b border-white/10 pb-4">
+          The Workflow
+        </h2>
+        <p class="text-xl md:text-3xl leading-relaxed text-neutral-300 font-medium mb-20">
+          {project.workflow}
+        </p>
+
+        {/* Live Link CTA */}
+        {project.liveLink !== "#" && (
+          <div class="text-center pt-20 border-t border-white/10">
+            <a 
+              href={project.liveLink} 
+              target="_blank" 
+              class="inline-block text-2xl md:text-5xl font-black uppercase tracking-tighter hover:text-neutral-500 transition-colors cursor-none border-b-4 border-white pb-2 hover:border-neutral-500"
+            >
+              Visit Live Site ↗
+            </a>
+          </div>
+        )}
+      </div>
+
+    </main>
+
+    <Footer />
+
+  </body>
+</html>

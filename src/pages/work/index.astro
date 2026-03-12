@@ -1,0 +1,84 @@
+---
+// src/pages/work/index.astro
+import '../../styles/global.css';
+import Header from '../../components/Header.astro';
+import CustomCursor from '../../components/CustomCursor.jsx';
+import Footer from '../../components/Footer.astro';
+import { projects } from '../../data/projects.js';
+import ContactModal from '../../components/ContactModal.jsx';
+---
+
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>All Work | Terrence</title>
+    <link rel="icon" type="image/png" href="/images/logo.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="font-sans antialiased selection:bg-white selection:text-black min-h-screen relative bg-black text-white">
+    
+    <div class="noise-overlay"></div>
+    <CustomCursor client:load />
+    <ContactModal client:load />
+    <Header />
+
+    <main class="max-w-7xl mx-auto px-6 pt-40 pb-32">
+      
+      {/* Page Header */}
+      <div class="mb-20">
+        <h1 class="text-5xl md:text-[80px] font-black tracking-tighter uppercase mb-6">
+          Archive.
+        </h1>
+        <p class="text-xl text-neutral-400 max-w-2xl">
+          A complete ledger of my design and engineering work, from web applications to 3D topology.
+        </p>
+      </div>
+
+      {/* The Data Table */}
+      <div class="border-t border-white/10">
+        
+        {/* Table Headers (Hidden on Mobile) */}
+        <div class="hidden md:grid grid-cols-12 gap-6 py-4 border-b border-white/10 text-[10px] font-mono uppercase tracking-widest text-neutral-500">
+          <div class="col-span-1">Year</div>
+          <div class="col-span-4">Project</div>
+          <div class="col-span-4">Role</div>
+          <div class="col-span-3 text-right">Tech Stack</div>
+        </div>
+
+        {/* Table Rows */}
+        {projects.map((p) => (
+          <a 
+            href={`/work/${p.slug}`} 
+            class="group block grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-8 border-b border-white/10 hover:bg-white/5 transition-colors duration-300 px-4 -mx-4 cursor-none items-center"
+          >
+            {/* Year */}
+            <div class="col-span-1 text-xs font-mono text-neutral-500">
+              {p.timeline.split(' ').pop()} {/* Just grabs the year */}
+            </div>
+            
+            {/* Title */}
+            <div class="col-span-4 text-2xl font-black uppercase tracking-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-neutral-500 transition-all duration-300">
+              {p.title}
+            </div>
+            
+            {/* Role */}
+            <div class="col-span-4 text-sm text-neutral-400">
+              {p.role}
+            </div>
+            
+            {/* Tech Stack */}
+            <div class="col-span-3 text-xs font-mono uppercase tracking-widest text-neutral-500 md:text-right">
+              {p.tags}
+            </div>
+          </a>
+        ))}
+        
+      </div>
+
+    </main>
+
+    <Footer />
+
+  </body>
+</html>

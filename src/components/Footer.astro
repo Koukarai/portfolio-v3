@@ -1,0 +1,43 @@
+---
+// src/components/Footer.astro
+const currentYear = new Date().getFullYear();
+---
+
+<footer id="contact" class="py-32 md:py-48 border-t border-white/10 text-center relative overflow-hidden">
+  
+  {/* A subtle background glow to draw the eye down */}
+  <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-1/2 bg-white/5 blur-[120px] rounded-full pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-6">
+    
+    <h2 class="text-5xl md:text-[100px] font-black tracking-tighter mb-4 uppercase leading-[0.85] text-white">
+      Have an idea?<br/>
+      <button onclick="window.dispatchEvent(new Event('openContactModal'))" class="text-neutral-600 hover:text-white transition-colors duration-500 cursor-none inline-block mt-4 md:mt-2 text-left">
+        Let's build it.
+      </button>
+    </h2>
+    
+    <div class="flex flex-col md:flex-row justify-between items-center gap-10 mt-32 md:mt-48 pt-12 text-[10px] font-mono text-neutral-500 uppercase tracking-widest border-t border-white/10">
+      
+      {/* Social Links */}
+      <div class="flex gap-8">
+        <a href="https://www.linkedin.com/in/maduabuchi-okeke-413002174/" target="_blank" class="hover:text-white transition-colors cursor-none">LinkedIn</a>
+        <a href="https://github.com/Koukarai" target="_blank" class="hover:text-white transition-colors cursor-none">GitHub</a>
+        <a href="https://www.instagram.com/terrenceokeke" target="_blank" class="hover:text-white transition-colors cursor-none">Instagram</a>
+      </div>
+      
+      {/* Copyright */}
+      <p>© {currentYear} Terrence. All Rights Reserved.</p>
+      
+      {/* Availability Status */}
+      <div class="flex items-center gap-3">
+        <div class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </div>
+        <span>Open for Collaboration</span>
+      </div>
+
+    </div>
+  </div>
+</footer>

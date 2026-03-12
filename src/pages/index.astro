@@ -1,17 +1,48 @@
 ---
-
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.jsx';
+import TechMarquee from '../components/TechMarquee.jsx'; // 1. Import it here
+import Projects from '../components/Projects.jsx';
+import About from '../components/About.astro';
+import CustomCursor from '../components/CustomCursor.jsx';
+import Footer from '../components/Footer.astro';
+import ContactModal from '../components/ContactModal.jsx';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="en" class="scroll-smooth">
+ <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Terrence | Design-Driven Engineer</title>
+    <link rel="icon" type="image/png" href="/images/logo.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="font-sans antialiased selection:bg-white selection:text-black min-h-screen">
+    
+    <div class="noise-overlay"></div>
+
+    <CustomCursor client:load />
+
+    <ContactModal client:load />
+    
+    <Header />
+
+    <main class="max-w-7xl mx-auto px-6">
+      
+      <Hero client:load />
+
+      <About />
+      
+    </main>
+
+    <TechMarquee client:load />
+
+    <main class="max-w-7xl mx-auto px-6">
+      <Projects client:visible />
+    </main>
+
+    <Footer />
+
+  </body>
 </html>
